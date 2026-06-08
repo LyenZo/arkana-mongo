@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: arkana-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: MONGO_URI
+        value: mongodb+srv://admin:admin@arkana.tejhzqo.mongodb.net/
+      - key: DB_NAME
+        value: arkana
